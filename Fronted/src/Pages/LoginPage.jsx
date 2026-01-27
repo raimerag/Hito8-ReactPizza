@@ -25,7 +25,7 @@ const LoginPage = () => {
       setFormError("Todos los campos son obligatorios");
       return;
     }
-    const urlLogin = "http://localhost:5000/api/auth/login";
+    const urlLogin = "https://hito8-reactpizza.onrender.com/api/auth/login";
 
     authenticateUser(urlLogin, form);
   };

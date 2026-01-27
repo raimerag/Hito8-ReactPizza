@@ -48,7 +48,8 @@ const RegisterPage = () => {
     setFormError(newErrors);
 
     if (Object.keys(newErrors).length > 0) return;
-    const urlRegister = "http://localhost:5000/api/auth/register";
+    const urlRegister =
+      "https://hito8-reactpizza.onrender.com/api/auth/register";
 
     authenticateUser(urlRegister, form);
 

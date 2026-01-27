@@ -8,7 +8,7 @@ const CartContextProvider = ({ children }) => {
   const [payment, setPayment] = useState(false);
 
   // llamando al backend
-  const urlPizzas = "http://localhost:5000/api/pizzas";
+  const urlPizzas = "https://hito8-reactpizza.onrender.com/api/pizzas";
   const getPizzas = async () => {
     const resp = await fetch(urlPizzas);
     const data = await resp.json();
@@ -35,7 +35,7 @@ const CartContextProvider = ({ children }) => {
   const increaseCount = (id) => {
     setCart((prevCart) => {
       return prevCart.map((item) =>
-        item.id === id ? { ...item, count: item.count + 1 } : item
+        item.id === id ? { ...item, count: item.count + 1 } : item,
       );
     });
   };
@@ -44,7 +44,7 @@ const CartContextProvider = ({ children }) => {
     setCart((prevCart) => {
       return prevCart
         .map((item) =>
-          item.id === id ? { ...item, count: item.count - 1 } : item
+          item.id === id ? { ...item, count: item.count - 1 } : item,
         )
         .filter((item) => item.count > 0);
     });
@@ -52,7 +52,7 @@ const CartContextProvider = ({ children }) => {
 
   const totalAPagar = cart.reduce(
     (acc, item) => acc + item.price * item.count,
-    0
+    0,
   );
 
   const paymentSucess = () => {

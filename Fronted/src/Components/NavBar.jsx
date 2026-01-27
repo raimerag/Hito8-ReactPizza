@@ -19,7 +19,7 @@ const NavBar = () => {
           </h2>
         </div>
         <div className="flex-none">
-          <ul className="menu menu-horizontal text-xs sm:text-lg mt-2">
+          <ul className="menu menu-horizontal text-xs sm:text-lg mt-2 flex items-center">
             <li>
               <Link to="/">🍕Home</Link>
             </li>
@@ -45,7 +45,7 @@ const NavBar = () => {
 
             <li>
               <Link to="cart">
-                <button className="btn btn-dash ml-1 text-xs p-2 ">
+                <button className="btn btn-dash ml-1 text-xs p-4 ">
                   {new Intl.NumberFormat("es-CL", {
                     style: "currency",
                     currency: "CLP",

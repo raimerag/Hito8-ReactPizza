@@ -16,10 +16,10 @@ const UserContextProvider = ({ children }) => {
   const authenticateUser = async (url, form) => {
     try {
       const { data } = await axios.post(url, form);
-
       localStorage.setItem("token", data.token);
       localStorage.setItem("email", data.email);
 
+      console.log("LOGIN RESPONSE:", data);
       updateTokenFromStorage();
       setIsAuthenticated(true);
       setServerError("");
@@ -48,11 +48,14 @@ const UserContextProvider = ({ children }) => {
     const fetchUserProfile = async () => {
       if (token) {
         try {
-          const res = await axios.get("http://localhost:5000/api/auth/me", {
-            headers: {
-              Authorization: `Bearer ${token}`,
+          const res = await axios.get(
+            "https://hito8-reactpizza.onrender.com/api/auth/me",
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
             },
-          });
+          );
 
           setUserEmail(res.data.email);
         } catch (err) {
