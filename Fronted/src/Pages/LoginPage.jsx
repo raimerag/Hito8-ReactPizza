@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { UserContext } from "../Context/UserContext";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const LoginPage = () => {
   const [form, setForm] = useState({
     email: "",
@@ -25,7 +25,7 @@ const LoginPage = () => {
       setFormError("Todos los campos son obligatorios");
       return;
     }
-    const urlLogin = "https://hito8-reactpizza.onrender.com/api/auth/login";
+    const urlLogin = `${API_URL}/api/auth/login`;
 
     authenticateUser(urlLogin, form);
   };

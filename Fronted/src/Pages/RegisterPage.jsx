@@ -5,14 +5,14 @@ const RegisterPage = () => {
     email: "",
     password: "",
   });
-
   const [formError, setFormError] = useState({});
   const [success, setSuccess] = useState(false);
-
   const { authenticateUser, serverError, isAuthenticated } =
     useContext(UserContext);
-  const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
+  const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
   const passRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/;
 
   const validate = (formData) => {
@@ -48,8 +48,7 @@ const RegisterPage = () => {
     setFormError(newErrors);
 
     if (Object.keys(newErrors).length > 0) return;
-    const urlRegister =
-      "https://hito8-reactpizza.onrender.com/api/auth/register";
+    const urlRegister = `${API_URL}/api/auth/register`;
 
     authenticateUser(urlRegister, form);
 

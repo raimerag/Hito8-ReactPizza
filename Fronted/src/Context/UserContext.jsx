@@ -10,6 +10,7 @@ const UserContextProvider = ({ children }) => {
   const [userEmail, setUserEmail] = useState("");
   const [serverError, setServerError] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const navigate = useNavigate();
 
@@ -19,7 +20,6 @@ const UserContextProvider = ({ children }) => {
       localStorage.setItem("token", data.token);
       localStorage.setItem("email", data.email);
 
-      console.log("LOGIN RESPONSE:", data);
       updateTokenFromStorage();
       setIsAuthenticated(true);
       setServerError("");
@@ -48,14 +48,11 @@ const UserContextProvider = ({ children }) => {
     const fetchUserProfile = async () => {
       if (token) {
         try {
-          const res = await axios.get(
-            "https://hito8-reactpizza.onrender.com/api/auth/me",
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
+          const res = await axios.get(`${API_URL}/api/auth/me`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
             },
-          );
+          });
 
           setUserEmail(res.data.email);
         } catch (err) {

@@ -7,8 +7,9 @@ const CartContextProvider = ({ children }) => {
   const [pizzas, setPizzas] = useState([]);
   const [payment, setPayment] = useState(false);
 
+  const API_URL = import.meta.env.VITE_API_URL;
   // llamando al backend
-  const urlPizzas = "https://hito8-reactpizza.onrender.com/api/pizzas";
+  const urlPizzas = `${API_URL}/api/pizzas`;
   const getPizzas = async () => {
     const resp = await fetch(urlPizzas);
     const data = await resp.json();
